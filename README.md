@@ -12,16 +12,19 @@ I build systems that show their work. The same idea runs through everything belo
 
 ### [vexpath](https://github.com/Unknown122-coder/vexpath) — reachability-aware supply-chain security
 
+[![reachable](https://raw.githubusercontent.com/Unknown122-coder/vexpath/main/docs/badge.svg)](https://vexpath.onrender.com/p/unknown122-coder/vexpath)
 [![PyPI](https://img.shields.io/pypi/v/vexpath)](https://pypi.org/project/vexpath/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/Unknown122-coder/vexpath/blob/main/LICENSE)
 
-Your scanner reports 146 known vulnerabilities in your dependencies. Most of them sit in code your application never calls, and triaging which is which costs more than fixing them.
+Dependency scanners report hundreds of CVEs per project, and fewer than 10% are typically exploitable in the application that depends on them. Teams drown in the noise and stop looking — while the EU Cyber Resilience Act and FDA premarket rules now ask for not just an SBOM but a documented exploitability verdict.
 
 vexpath builds a call graph of your code *and* its installed dependencies, extracts the exact functions each advisory's fix commit touched, and clears a finding only when no path reaches them. Measured across five real repositories: **68 of 146 findings cleared as unreachable, none of them unsoundly.** Flask alone went from 38 findings to 10 worth reading.
 
-Verdicts ship as signed [OpenVEX](https://openvex.dev) documents and in-toto attestations, gated in CI by a CEL policy engine. The hosted platform serves public report pages and README badges — server-rendered with **no JavaScript anywhere**, proven by a Playwright suite that drives the entire interface with scripting disabled.
+It is deliberately conservative: a dependency whose source cannot be read is reported *under investigation*, never cleared, because an absence of paths through code nobody looked at proves nothing. Verdicts ship as signed [OpenVEX](https://openvex.dev) documents and in-toto attestations, gated in CI by a CEL policy engine. The platform is server-rendered with **no JavaScript anywhere**, proven by a Playwright suite that drives the entire interface with scripting disabled.
 
-→ `pip install vexpath` · live at [vexpath.fly.dev](https://vexpath.fly.dev) · 19,579 advisories and 27,877 vulnerable symbols across 805 packages
+→ `pip install vexpath` · live at [vexpath.onrender.com](https://vexpath.onrender.com) · 19,579 advisories and 27,877 vulnerable symbols across 805 packages
+
+<sub>That first badge is vexpath scanning itself. It says <em>none reachable</em> rather than <em>passing</em>.</sub>
 
 ### [enterprise-multimodal-rag](https://github.com/Unknown122-coder/enterprise-multimodal-rag) — citations verified before they are shown
 
