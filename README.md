@@ -22,7 +22,7 @@ vexpath builds a call graph of your code *and* its installed dependencies, extra
 
 It is deliberately conservative: a dependency whose source cannot be read is reported *under investigation*, never cleared, because an absence of paths through code nobody looked at proves nothing. Verdicts ship as signed [OpenVEX](https://openvex.dev) documents and in-toto attestations, gated in CI by a CEL policy engine. The platform is server-rendered with **no JavaScript anywhere**, proven by a Playwright suite that drives the entire interface with scripting disabled.
 
-→ `pip install vexpath` · live at [vexpath.onrender.com](https://vexpath.onrender.com) · 19,579 advisories and 27,877 vulnerable symbols across 805 packages
+→ `pip install vexpath` · [an Action on the GitHub Marketplace](https://github.com/marketplace/actions/vexpath) · live at [vexpath.onrender.com](https://vexpath.onrender.com) · a corpus of 19,757 advisories and 27,869 vulnerable symbols across 802 packages, refreshed daily
 
 <sub>That first badge is vexpath scanning itself. It says <em>none reachable</em> rather than <em>passing</em>.</sub>
 
