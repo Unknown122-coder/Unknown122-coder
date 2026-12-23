@@ -28,8 +28,19 @@ def chips(group):
     return "\n".join(out)
 
 
+def tools():
+    rows = [f'<tr><th align="left">{g.replace("&", "&amp;")}</th><td>\n{chips(g)}\n</td></tr>' for g in CHIPS if g != "links"]
+    return "<table>\n" + "\n".join(rows) + "\n</table>"
+
+
+# Counts every load of the profile, so repeat visits count too.
+VIEWS = "https://komarev.com/ghpvc/?username=Unknown122-coder&label=Profile+views&color=b4530f&style=flat-square"
+
+# GitHub links any bare image to its own file. "#" keeps the banner on this page.
 README = f"""\
-{wide("assets/hero", "Akmal Khan. ML, AI and data engineer. I build systems that find the signal and show the evidence. Jaipur, India. Open to roles.", HREF["Portfolio"])}
+<p align="right"><a href="#"><img src="{VIEWS.replace("&", "&amp;")}" alt="Profile views"></a></p>
+
+{wide("assets/hero", "Akmal Khan. ML, AI and data engineer. I build systems that find the signal and show the evidence. Jaipur, India. Open to roles.", "#")}
 
 <p align="center">
 {chips("links")}
@@ -61,11 +72,9 @@ I'm studying B.Tech Computer Science (Data Science) at Manipal University Jaipur
 
 **Also:** [adaptive-dynamic-island](https://github.com/Unknown122-coder/adaptive-dynamic-island), a Windows overlay that any script can push live progress into.
 
-## Tools I use
+## Tools I Use
 
-<p>
-{chips("stack")}
-</p>
+{tools()}
 
 ## Activity
 

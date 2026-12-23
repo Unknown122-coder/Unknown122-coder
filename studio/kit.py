@@ -3,6 +3,8 @@
 Text is shaped with HarfBuzz and written as outlines, because GitHub serves
 README images in a sandbox where a web font would silently fall back.
 """
+import math
+import random
 from functools import lru_cache
 from pathlib import Path
 
@@ -23,6 +25,15 @@ MOTION = (
     "@keyframes on{from{opacity:0}}"
     "@keyframes off{from{opacity:1}}"
     "@keyframes breathe{50%{opacity:.35}}"
+    # Drift and bob return to rest, so every dot still sits on its true place.
+    "@keyframes drift{25%{transform:translate(var(--x),var(--y))}50%{transform:none}"
+    "75%{transform:translate(calc(var(--x)*-1),calc(var(--y)*-1))}}"
+    "@keyframes bob{50%{transform:translateY(var(--y))}}"
+    "@keyframes scatter{0%,24%,100%{transform:none}7%,10%{transform:translate(var(--x),var(--y))}}"
+    "@keyframes sway{50%{transform:scaleY(var(--s))}}"
+    "@keyframes ping{from{transform:scale(.3);opacity:.9}to{transform:scale(1);opacity:0}}"
+    "@keyframes beat{50%{transform:scale(1.3)}}"
+    "@keyframes flow{to{stroke-dashoffset:-18}}"
     "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 )
 
@@ -88,6 +99,27 @@ def rings(points, r, color, extra=""):
 
 def anim(name, dur, delay=0, rest="ease-out backwards"):
     return f' style="animation:{name} {dur}s {delay:.2f}s {rest}"'
+
+
+def moving(name, dur, delay, body, **var):
+    """Wrap a drawing in an endless movement. A negative delay starts it mid-way."""
+    css = "".join(f"--{k}:{v};" for k, v in var.items() if k != "origin")
+    if "origin" in var:
+        css += f"transform-origin:{var['origin']};"
+    return f'<g style="{css}animation:{name} {dur}s {delay:.2f}s ease-in-out infinite">{body}</g>'
+
+
+def alive(points, r, color, seed, amp=3.0, groups=12):
+    """Dots that each glow and wander a little around their own place."""
+    rng, order = random.Random(seed), list(points)
+    rng.shuffle(order)
+    out = ""
+    for g in range(groups):
+        a, some = g * math.tau / groups, order[g::groups]
+        halo = dots(some, r * 1.7, color, ' opacity=".22"' + anim("breathe", 2.4, -g * 0.37, "ease-in-out infinite"))
+        out += moving("drift", 3 + g % 4 * 0.45, -g * 0.61, halo + dots(some, r, color),
+                      x=f"{amp * math.cos(a):.1f}px", y=f"{amp * math.sin(a):.1f}px")
+    return out
 
 
 def panel(t, h, label, body):

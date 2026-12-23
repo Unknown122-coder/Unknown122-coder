@@ -9,7 +9,7 @@ import urllib.request
 from collections import Counter
 from datetime import date
 
-from kit import anim, dots, panel, text, write
+from kit import anim, dots, moving, panel, text, write
 
 QUERY = """query($login:String!){user(login:$login){
   contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}
@@ -59,8 +59,12 @@ def draw(user):
                     lit.setdefault(round(2.4 + 4.6 * (c / peak) ** 0.5, 1), []).append(p)
                 else:
                     quiet.append(p)
-            for r, pts in lit.items():
-                out.append(dots(pts, r, t["lit"], anim("on", 0.6, 0.2 + i * 0.03)))
+            if lit:
+                body = "".join(dots(pts, r, t["lit"]) for r, pts in lit.items())
+                glow = "".join(dots(pts, r * 1.5, t["lit"], ' opacity=".2"') for r, pts in lit.items())
+                glow = f'<g{anim("breathe", 2.6, -i * 0.21, "ease-in-out infinite")}>{glow}</g>'
+                # A wave that travels along the year.
+                out.append(moving("bob", 2.6, i * 0.13 - 9, f'<g{anim("on", 0.6, 0.2 + i * 0.03)}>{glow}{body}</g>', y="-5px"))
             first = date.fromisoformat(w["contributionDays"][0]["date"])
             if first.month != seen:
                 if i - last >= 3 and i < len(weeks) - 1:

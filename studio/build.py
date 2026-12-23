@@ -6,13 +6,16 @@ from collections import defaultdict
 
 from PIL import Image, ImageDraw, ImageFont
 
-from kit import ROOT, W, anim, dots, panel, rings, text, width, write
+from kit import ROOT, W, alive, anim, dots, moving, panel, rings, text, width, write
 
 OUT = ROOT.parent / "assets"
 
 
 def hero(t):
-    """The name as a halftone, condensing out of a field of noise."""
+    """The name as a halftone. An amber dot sweeps across it: dots scatter, then return.
+
+    GitHub shows README images with no access to the mouse, so the sweep stands in
+    for a hover."""
     h, pitch = 380, 5.5
     cols, rows = int((W - 24) / pitch), int((h - 24) / pitch)
     x0, y0 = (W - (cols - 1) * pitch) / 2, (h - (rows - 1) * pitch) / 2
@@ -25,20 +28,31 @@ def hero(t):
     cover = img.resize((cols, rows), Image.BOX).load()
 
     rng = random.Random(7)
-    name, noise = defaultdict(list), defaultdict(list)
+    BANDS, LOOP, SWEEP, mid = 44, 11, 4.2, y0 + 27 * pitch
+    name, noise = defaultdict(lambda: defaultdict(list)), defaultdict(list)
     for j in range(rows):
         for i in range(cols):
             p = (x0 + i * pitch, y0 + j * pitch)
             c = cover[i, j] / 255
             if c > 0.12:
-                name[i * 20 // cols, max(1, round(c * 4))].append(p)
+                side = -1 if p[1] < mid else 1
+                name[i * BANDS // cols, side, rng.randrange(3)][max(1, round(c * 4))].append(p)
             elif j < rows - 15 and rng.random() < 0.62:
                 noise[rng.randrange(8), rng.choice((0.6, 0.85, 1.15))].append(p)
     out = []
     for (g, r), pts in noise.items():
         out.append(dots(pts, r, t["dot"], anim("breathe", 5 + g, -g * 1.3, "ease-in-out infinite")))
-    for (band, lv), pts in name.items():
-        out.append(dots(pts, 0.75 + lv * 0.45, t["ink"], anim("on", 0.7, 0.35 + band * 0.07)))
+    for (band, side, _), levels in name.items():
+        body = "".join(dots(pts, 0.75 + lv * 0.45, t["ink"]) for lv, pts in levels.items())
+        body = f'<g{anim("on", 0.7, 0.3 + band * 0.03)}>{body}</g>'
+        out.append(moving("scatter", LOOP, 2.4 + band / BANDS * SWEEP, body,
+                          x=f"{rng.uniform(-34, 46):.0f}px", y=f"{side * rng.uniform(14, 74):.0f}px"))
+    # The sweeping dot peaks each band's scatter just as it passes.
+    out.append(f'<g opacity="0" style="animation:sweep {LOOP}s 2.8s linear infinite">'
+               + dots([(0, mid)], 17, t["lit"], ' opacity=".2"') + dots([(0, mid)], 8, t["lit"]) + "</g>")
+    stop = SWEEP / LOOP * 100
+    out.append(f"<style>@keyframes sweep{{0%{{transform:translateX(12px);opacity:0}}3%{{opacity:1}}{stop - 3:.0f}%{{opacity:1}}"
+               f"{stop:.0f}%,100%{{transform:translateX({W - 12}px);opacity:0}}}}</style>")
     y = h - 62
     out.append(text("ML, AI and data engineer", 40, y, 27, t["ink"], 600, -0.4))
     out.append(text("I build systems that find the signal and show the evidence.", 40, y + 30, 18, t["muted"], 500))
@@ -59,7 +73,7 @@ def vexpath(t):
     gone = set(random.Random(4).sample(range(146), 68))
     keep = [p for i, p in enumerate(pts) if i not in gone]
     drop = [p for i, p in enumerate(pts) if i in gone]
-    f = dots(keep, 6, t["lit"]) + rings(drop, 5, t["dot"])
+    f = alive(keep, 5.6, t["lit"], 9) + rings(drop, 5, t["dot"])
     for g in range(6):
         f += dots(drop[g::6], 6, t["lit"], f' opacity="0"' + anim("off", 0.8, 0.8 + g * 0.25))
     f += text("One dot per finding. Hollow means no path reaches it.", 480, 238, 15, t["muted"])
@@ -76,12 +90,14 @@ def pvsignal(t):
     f, early = "", defaultdict(list)
     for c, v in enumerate(leads):
         for q in range(v):
-            early[c // 4].append((480 + c * px, base - 7 - q * py))
-    for g, p in early.items():
-        f += dots(p, 1.25, t["lit"], anim("on", 0.6, 0.3 + g * 0.12))
+            early[c].append((480 + c * px, base - 7 - q * py))
+    # Columns only ever dip below their true height, never above it.
+    for c, p in early.items():
+        f += moving("sway", 1.9, -c * 0.17, dots(p, 1.3, t["lit"], anim("on", 0.6, 0.3 + c * 0.03)),
+                    s=(0.62, 0.74, 0.68)[c % 3], origin=f"0 {base - 5}px")
     f += dots([(480 + c * px, base) for c, v in enumerate(leads) if v], 2.6, t["ink"])
     f += rings([(480 + c * px, base) for c, v in enumerate(leads) if not v], 2.2, t["muted"])
-    f += text("One column per FDA item. Height is how many", 480, 232, 15, t["muted"])
+    f += text("One column per FDA item. Full height is how many", 480, 232, 15, t["muted"])
     f += text("quarters it was already a signal.", 480, 251, 15, t["muted"])
     f += text(f"{leads[0]} quarters", 502, 44, 15, t["ink"], 600)
     return figure(t, "pvsignal", "34 of 53", ["drug risks the FDA flagged had", "already shown up as signals here"],
@@ -102,8 +118,12 @@ def rag(t):
                     (quote if row in (5, 6) else plain).append((x, 58 + row * 12.6))
                     x += 5.6
             x += 6
-    f += dots(plain, 1.7, t["dot"]) + dots(quote, 2.2, t["lit"], anim("on", 0.8, 0.5))
-    f += f'<path d="M644 127C676 127 668 82 700 82" fill="none" stroke="{t["lit"]}" stroke-width="2"{anim("on", 0.8, 1.0)}/>'
+    f += dots(plain, 1.7, t["dot"]) + "".join(
+        moving("bob", 1.6, x * 0.011 - 9, dots([p for p in quote if p[0] == x], 2.3, t["lit"]), y="-4px")
+        for x in sorted({p[0] for p in quote}))
+    # The evidence flows from the quote to the claim it supports.
+    f += (f'<path d="M644 127C676 127 668 82 700 82" fill="none" stroke="{t["lit"]}" stroke-width="4.4" '
+          f'stroke-linecap="round" stroke-dasharray="0 9" style="animation:flow 1.1s linear infinite"/>')
 
     def claim(y, color, seed):
         r, pts = random.Random(seed), []
@@ -129,7 +149,13 @@ def fraud(t):
     pts = [(480 + (i % cols) * 10.9, 38 + (i // cols) * 9.7) for i in range(n)]
     hit = 11 * cols + 23
     f = dots([p for i, p in enumerate(pts) if i != hit], 2.3, t["dot"])
-    f += dots([pts[hit]], 5.5, t["lit"], anim("breathe", 3, 0, "ease-in-out infinite"))
+    x, y = pts[hit]
+    at = f"{x:.1f}px {y:.1f}px"
+    for k in range(3):
+        f += (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="40" fill="none" stroke="{t["lit"]}" stroke-width="2.5" opacity="0" '
+              f'style="transform-origin:{at};animation:ping 3s {k}s ease-out infinite"/>')
+    dot = dots([pts[hit]], 11, t["lit"], ' opacity=".25"') + dots([pts[hit]], 6, t["lit"])
+    f += moving("drift", 4, 0, moving("beat", 1, 0, dot, origin=at), x="4px", y="-3px")
     f += text("581 transactions. Always guessing “fine” is 99.8%", 480, 227, 15, t["muted"])
     f += text("accurate and catches nothing.", 480, 246, 15, t["muted"])
     return figure(t, "credit-card-fraud-detection", "1 in 581", ["payments in the data is fraud, so the", "threshold is set by cost, not accuracy"],
@@ -138,11 +164,14 @@ def fraud(t):
 
 CHIPS = {
     "links": [("Portfolio", None), ("LinkedIn", "linkedin"), ("Email", "gmail")],
-    "stack": [("Python", "python"), ("SQL", None), ("TypeScript", "typescript"),
-              ("scikit-learn", "scikitlearn"), ("XGBoost", None), ("SHAP", None), ("MLflow", "mlflow"),
-              ("LangChain", "langchain"), ("Hugging Face", "huggingface"), ("Qdrant", None),
-              ("FastAPI", "fastapi"), ("Pydantic", "pydantic"), ("PostgreSQL", "postgresql"), ("DuckDB", "duckdb"),
-              ("Docker", "docker"), ("GitHub Actions", "githubactions"), ("Astro", "astro"), ("React", "react")],
+    "Languages": [("Python", "python"), ("TypeScript", "typescript"), ("JavaScript", "javascript"), ("SQL", None)],
+    "Frameworks": [("FastAPI", "fastapi"), ("Pydantic", "pydantic"), ("React", "react"), ("Astro", "astro"),
+                   ("Svelte", "svelte"), ("Streamlit", "streamlit")],
+    "Databases": [("PostgreSQL", "postgresql"), ("DuckDB", "duckdb"), ("Qdrant", None)],
+    "Cloud & DevOps": [("Docker", "docker"), ("GitHub Actions", "githubactions"), ("Vercel", "vercel"), ("Render", "render")],
+    "AI / ML": [("scikit-learn", "scikitlearn"), ("XGBoost", None), ("SHAP", None), ("MLflow", "mlflow"),
+                ("LangChain", "langchain"), ("Hugging Face", "huggingface")],
+    "Testing": [("pytest", "pytest"), ("Playwright", None), ("Vitest", "vitest"), ("Hypothesis", None)],
 }
 
 
@@ -150,7 +179,7 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower())
 
 
-def chip(label, icon, primary):
+def chip(label, icon, primary, arrow):
     def draw(t):
         ink, bg = (t["on_lit"], t["lit"]) if primary else (t["ink"], t["chip"])
         x = 15
@@ -160,7 +189,12 @@ def chip(label, icon, primary):
             body = f'<path transform="translate({x} 10) scale(.667)" fill="{ink}" d="{d}"/>'
             x += 24
         body += text(label, x, 23, 14.5, ink, 600)
-        w = round(x + width(label, 14.5, 600) + 15)
+        x += width(label, 14.5, 600)
+        if arrow:
+            body += (f'<path d="M{x + 9:.1f} 22.5l8.5-8.5m-7 0h7v7" fill="none" stroke="{ink}" stroke-width="1.8" '
+                     f'stroke-linecap="round" stroke-linejoin="round"/>')
+            x += 18
+        w = round(x + 15)
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 36" width="{w}" height="36" role="img" aria-label="{label}">'
                 f'<title>{label}</title><rect x=".5" y=".5" width="{w - 1}" height="35" rx="17.5" fill="{bg}" stroke="{bg if primary else t["edge"]}"/>{body}</svg>')
     return draw
@@ -171,4 +205,4 @@ if __name__ == "__main__":
         write(OUT, f.__name__, f)
     for group, items in CHIPS.items():
         for label, icon in items:
-            write(OUT / "chips", slug(label), chip(label, icon, label == "Portfolio"))
+            write(OUT / "chips", slug(label), chip(label, icon, label == "Portfolio", group == "links"))
