@@ -1,5 +1,5 @@
 """Writes README.md, so each image keeps its dark, light and alt variants in step."""
-from build import CHIPS, slug
+from build import LINKS, TOOLS_ALT, slug
 from kit import ROOT
 
 LIVE = "https://raw.githubusercontent.com/Unknown122-coder/Unknown122-coder/output"
@@ -20,17 +20,8 @@ def wide(path, alt, href):
     return f'<a href="{href}">{pic(path, alt, " width=\"100%\"")}</a>'
 
 
-def chips(group):
-    out = []
-    for label, _ in CHIPS[group]:
-        img = pic(f"assets/chips/{slug(label)}", label)
-        out.append(f'<a href="{HREF[label]}">{img}</a>' if label in HREF else img)
-    return "\n".join(out)
-
-
-def tools():
-    rows = [f'<tr><th align="left">{g.replace("&", "&amp;")}</th><td>\n{chips(g)}\n</td></tr>' for g in CHIPS if g != "links"]
-    return "<table>\n" + "\n".join(rows) + "\n</table>"
+def links():
+    return "\n".join(f'<a href="{HREF[n]}">{pic(f"assets/chips/{slug(n)}", n)}</a>' for n, _ in LINKS)
 
 
 # Counts every load of the profile, so repeat visits count too.
@@ -43,7 +34,7 @@ README = f"""\
 {wide("assets/hero", "Akmal Khan. ML, AI and data engineer. I build systems that find the signal and show the evidence. Jaipur, India. Open to roles.", "#")}
 
 <p align="center">
-{chips("links")}
+{links()}
 </p>
 
 Most of what I build has the same job: take something noisy, find the few things that matter, and show the evidence. If the evidence isn't there, it says so.
@@ -74,7 +65,7 @@ I'm studying B.Tech Computer Science (Data Science) at Manipal University Jaipur
 
 ## Tools I Use
 
-{tools()}
+{wide("assets/tools", TOOLS_ALT.replace("&", "&amp;"), "#tools-i-use")}
 
 ## Activity
 

@@ -162,8 +162,8 @@ def fraud(t):
                   "credit-card-fraud-detection-system: about 1 in 581 card payments is fraud, so the threshold is set by cost.", f)
 
 
-CHIPS = {
-    "links": [("Portfolio", None), ("LinkedIn", "linkedin"), ("Email", "gmail")],
+LINKS = [("Portfolio", None), ("LinkedIn", "linkedin"), ("Email", "gmail")]
+TOOLS = {
     "Languages": [("Python", "python"), ("TypeScript", "typescript"), ("JavaScript", "javascript"), ("SQL", None)],
     "Frameworks": [("FastAPI", "fastapi"), ("Pydantic", "pydantic"), ("React", "react"), ("Astro", "astro"),
                    ("Svelte", "svelte"), ("Streamlit", "streamlit")],
@@ -179,30 +179,59 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower())
 
 
-def chip(label, icon, primary, arrow):
+def glyph(icon, x, y, size, ink):
+    d = re.search(r' d="([^"]+)"', (ROOT / f"icons/{icon}.svg").read_text(encoding="utf-8")).group(1)
+    return f'<path transform="translate({x:.1f} {y:.1f}) scale({size / 24:.3f})" fill="{ink}" d="{d}"/>'
+
+
+def link(label, icon, primary):
     def draw(t):
         ink, bg = (t["on_lit"], t["lit"]) if primary else (t["ink"], t["chip"])
-        x = 15
-        body = ""
+        x, body = 15, ""
         if icon:
-            d = re.search(r' d="([^"]+)"', (ROOT / f"icons/{icon}.svg").read_text(encoding="utf-8")).group(1)
-            body = f'<path transform="translate({x} 10) scale(.667)" fill="{ink}" d="{d}"/>'
+            body = glyph(icon, x, 10, 16, ink)
             x += 24
         body += text(label, x, 23, 14.5, ink, 600)
         x += width(label, 14.5, 600)
-        if arrow:
-            body += (f'<path d="M{x + 9:.1f} 22.5l8.5-8.5m-7 0h7v7" fill="none" stroke="{ink}" stroke-width="1.8" '
-                     f'stroke-linecap="round" stroke-linejoin="round"/>')
-            x += 18
-        w = round(x + 15)
+        body += (f'<path d="M{x + 9:.1f} 22.5l8.5-8.5m-7 0h7v7" fill="none" stroke="{ink}" stroke-width="1.8" '
+                 f'stroke-linecap="round" stroke-linejoin="round"/>')
+        w = round(x + 33)
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 36" width="{w}" height="36" role="img" aria-label="{label}">'
                 f'<title>{label}</title><rect x=".5" y=".5" width="{w - 1}" height="35" rx="17.5" fill="{bg}" stroke="{bg if primary else t["edge"]}"/>{body}</svg>')
     return draw
 
 
-if __name__ == "__main__":
-    for f in (hero, vexpath, pvsignal, rag, fraud):
-        write(OUT, f.__name__, f)
-    for group, items in CHIPS.items():
+TOOLS_ALT = "Tools I use. " + " ".join(f"{g}: {', '.join(n for n, _ in items)}." for g, items in TOOLS.items())
+
+
+def tools(t):
+    """One row per category, wrapping when the chips run out of room."""
+    left, right, high, gap, size = 218, W - 36, 42, 9, 17
+    y, out, n = 34, [], 0
+    for g, (group, items) in enumerate(TOOLS.items()):
+        if g:
+            out.append(f'<path d="M40 {y}H{W - 40}" stroke="{t["edge"]}"/>')
+            y += 16
+        out.append(text(group, 40, y + 27, 18, t["muted"], 600))
+        x = left
         for label, icon in items:
-            write(OUT / "chips", slug(label), chip(label, icon, label == "Portfolio", group == "links"))
+            w = width(label, size, 600) + 34 + (27 if icon else 0)
+            if x + w > right:
+                x, y = left, y + high + gap
+            body = (f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{high}" rx="{high / 2}" '
+                    f'fill="{t["chip"]}" stroke="{t["edge"]}"/>')
+            if icon:
+                body += glyph(icon, x + 17, y + 11.5, 19, t["ink"])
+            body += text(label, x + (44 if icon else 17), y + 27, size, t["ink"], 600)
+            out.append(f'<g{anim("on", 0.6, 0.2 + n * 0.04)}>{body}</g>')
+            x += w + gap
+            n += 1
+        y += high + 16
+    return panel(t, y + 18, TOOLS_ALT.replace("&", "&amp;"), "".join(out))
+
+
+if __name__ == "__main__":
+    for f in (hero, vexpath, pvsignal, rag, fraud, tools):
+        write(OUT, f.__name__, f)
+    for label, icon in LINKS:
+        write(OUT / "chips", slug(label), link(label, icon, label == "Portfolio"))

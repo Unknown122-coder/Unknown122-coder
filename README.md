@@ -36,47 +36,7 @@ I'm studying B.Tech Computer Science (Data Science) at Manipal University Jaipur
 
 ## Tools I Use
 
-<table>
-<tr><th align="left">Languages</th><td>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/python-dark.svg"><img src="assets/chips/python-light.svg" alt="Python"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/typescript-dark.svg"><img src="assets/chips/typescript-light.svg" alt="TypeScript"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/javascript-dark.svg"><img src="assets/chips/javascript-light.svg" alt="JavaScript"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/sql-dark.svg"><img src="assets/chips/sql-light.svg" alt="SQL"></picture>
-</td></tr>
-<tr><th align="left">Frameworks</th><td>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/fastapi-dark.svg"><img src="assets/chips/fastapi-light.svg" alt="FastAPI"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/pydantic-dark.svg"><img src="assets/chips/pydantic-light.svg" alt="Pydantic"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/react-dark.svg"><img src="assets/chips/react-light.svg" alt="React"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/astro-dark.svg"><img src="assets/chips/astro-light.svg" alt="Astro"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/svelte-dark.svg"><img src="assets/chips/svelte-light.svg" alt="Svelte"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/streamlit-dark.svg"><img src="assets/chips/streamlit-light.svg" alt="Streamlit"></picture>
-</td></tr>
-<tr><th align="left">Databases</th><td>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/postgresql-dark.svg"><img src="assets/chips/postgresql-light.svg" alt="PostgreSQL"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/duckdb-dark.svg"><img src="assets/chips/duckdb-light.svg" alt="DuckDB"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/qdrant-dark.svg"><img src="assets/chips/qdrant-light.svg" alt="Qdrant"></picture>
-</td></tr>
-<tr><th align="left">Cloud &amp; DevOps</th><td>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/docker-dark.svg"><img src="assets/chips/docker-light.svg" alt="Docker"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/github-actions-dark.svg"><img src="assets/chips/github-actions-light.svg" alt="GitHub Actions"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/vercel-dark.svg"><img src="assets/chips/vercel-light.svg" alt="Vercel"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/render-dark.svg"><img src="assets/chips/render-light.svg" alt="Render"></picture>
-</td></tr>
-<tr><th align="left">AI / ML</th><td>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/scikit-learn-dark.svg"><img src="assets/chips/scikit-learn-light.svg" alt="scikit-learn"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/xgboost-dark.svg"><img src="assets/chips/xgboost-light.svg" alt="XGBoost"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/shap-dark.svg"><img src="assets/chips/shap-light.svg" alt="SHAP"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/mlflow-dark.svg"><img src="assets/chips/mlflow-light.svg" alt="MLflow"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/langchain-dark.svg"><img src="assets/chips/langchain-light.svg" alt="LangChain"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/hugging-face-dark.svg"><img src="assets/chips/hugging-face-light.svg" alt="Hugging Face"></picture>
-</td></tr>
-<tr><th align="left">Testing</th><td>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/pytest-dark.svg"><img src="assets/chips/pytest-light.svg" alt="pytest"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/playwright-dark.svg"><img src="assets/chips/playwright-light.svg" alt="Playwright"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/vitest-dark.svg"><img src="assets/chips/vitest-light.svg" alt="Vitest"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/hypothesis-dark.svg"><img src="assets/chips/hypothesis-light.svg" alt="Hypothesis"></picture>
-</td></tr>
-</table>
+<a href="#tools-i-use"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg"><img src="assets/tools-light.svg" alt="Tools I use. Languages: Python, TypeScript, JavaScript, SQL. Frameworks: FastAPI, Pydantic, React, Astro, Svelte, Streamlit. Databases: PostgreSQL, DuckDB, Qdrant. Cloud &amp; DevOps: Docker, GitHub Actions, Vercel, Render. AI / ML: scikit-learn, XGBoost, SHAP, MLflow, LangChain, Hugging Face. Testing: pytest, Playwright, Vitest, Hypothesis." width="100%"></picture></a>
 
 ## Activity
 
