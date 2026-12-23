@@ -1,63 +1,62 @@
-# Akmal Khan
+<a href="https://akmal-khan.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Akmal Khan. ML, AI and data engineer. I build systems that find the signal and show the evidence. Jaipur, India. Open to roles." width="100%"></picture></a>
 
-**ML and data engineer.** B.Tech Computer Science (Data Science), Manipal University Jaipur — class of 2027.
+<p align="center">
+<a href="https://akmal-khan.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/portfolio-dark.svg"><img src="assets/chips/portfolio-light.svg" alt="Portfolio"></picture></a>
+<a href="https://www.linkedin.com/in/akmal-khan-ba3945307"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/linkedin-dark.svg"><img src="assets/chips/linkedin-light.svg" alt="LinkedIn"></picture></a>
+<a href="mailto:148akmalkhan@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/email-dark.svg"><img src="assets/chips/email-light.svg" alt="Email"></picture></a>
+</p>
 
-I build systems that show their work. The same idea runs through everything below: producing an answer is the easy half. The hard half is carrying the evidence that the answer is right — and returning *nothing* when the evidence isn't there.
+Most of what I build has the same job: take something noisy, find the few things that matter, and show the evidence. If the evidence isn't there, it says so.
 
-[**Portfolio**](https://akmal-khan.vercel.app) · [**LinkedIn**](https://www.linkedin.com/in/akmal-khan-ba3945307) · 148akmalkhan@gmail.com
-
----
+I'm studying B.Tech Computer Science (Data Science) at Manipal University Jaipur, class of 2027, and was an ML intern at Plasmid in summer 2025.
 
 ## Selected work
 
-### [vexpath](https://github.com/Unknown122-coder/vexpath) — reachability-aware supply-chain security
+<a href="https://github.com/Unknown122-coder/vexpath"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/vexpath-dark.svg"><img src="assets/vexpath-light.svg" alt="vexpath: 68 of 146 vulnerability findings cleared as unreachable, across five real repositories." width="100%"></picture></a>
 
-[![reachable](https://raw.githubusercontent.com/Unknown122-coder/vexpath/main/docs/badge.svg)](https://vexpath.onrender.com/p/unknown122-coder/vexpath)
-[![PyPI](https://img.shields.io/pypi/v/vexpath)](https://pypi.org/project/vexpath/)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/Unknown122-coder/vexpath/blob/main/LICENSE)
+**[vexpath](https://github.com/Unknown122-coder/vexpath)** tells you which vulnerabilities in your dependencies your code can actually reach, and shows the call path. If it can't read a package's source, it says "under investigation" and never clears it.<br>
+`pip install vexpath` · [GitHub Action](https://github.com/marketplace/actions/vexpath) · [Live platform](https://vexpath.onrender.com) (free hosting, so allow up to a minute to wake)
 
-Dependency scanners report hundreds of CVEs per project, and fewer than 10% are typically exploitable in the application that depends on them. Teams drown in the noise and stop looking — while the EU Cyber Resilience Act and FDA premarket rules now ask for not just an SBOM but a documented exploitability verdict.
+<a href="https://github.com/Unknown122-coder/pvsignal"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/pvsignal-dark.svg"><img src="assets/pvsignal-light.svg" alt="pvsignal: 34 of 53 drug risks flagged by the FDA had already shown up as signals here." width="100%"></picture></a>
 
-vexpath builds a call graph of your code *and* its installed dependencies, extracts the exact functions each advisory's fix commit touched, and clears a finding only when no path reaches them. Measured across five real repositories: **68 of 146 findings cleared as unreachable, none of them unsoundly.** Flask alone went from 38 findings to 10 worth reading.
+**[pvsignal](https://github.com/Unknown122-coder/pvsignal)** looks for drug safety signals in 20 million FDA adverse event reports, going back to 2004. The FDA comparison above is a look back, run after those lists came out. A signal is a statistical association, not proof of harm.<br>
+[Explore the signals](https://pvsignal.vercel.app) · [How it's validated](https://pvsignal.vercel.app/validation) · [Open dataset](https://doi.org/10.57967/hf/12466)
 
-It is deliberately conservative: a dependency whose source cannot be read is reported *under investigation*, never cleared, because an absence of paths through code nobody looked at proves nothing. Verdicts ship as signed [OpenVEX](https://openvex.dev) documents and in-toto attestations, gated in CI by a CEL policy engine. The platform is server-rendered with **no JavaScript anywhere**, proven by a Playwright suite that drives the entire interface with scripting disabled.
+<a href="https://github.com/Unknown122-coder/enterprise-multimodal-rag"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rag-dark.svg"><img src="assets/rag-light.svg" alt="enterprise-multimodal-rag: a claim with no verified quote is dropped, and not_found is a real answer." width="100%"></picture></a>
 
-→ `pip install vexpath` · [an Action on the GitHub Marketplace](https://github.com/marketplace/actions/vexpath) · live at [vexpath.onrender.com](https://vexpath.onrender.com) · a corpus of 19,757 advisories and 27,869 vulnerable symbols across 802 packages, refreshed daily
+**[enterprise-multimodal-rag](https://github.com/Unknown122-coder/enterprise-multimodal-rag)** answers questions about company documents. Each claim carries a quote that is checked against the source text, and when the evidence is weak it answers `not_found` without calling a model.
 
-<sub>That first badge is vexpath scanning itself. It says <em>none reachable</em> rather than <em>passing</em>.</sub>
+<a href="https://github.com/Unknown122-coder/credit-card-fraud-detection-system"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/fraud-dark.svg"><img src="assets/fraud-light.svg" alt="credit-card-fraud-detection-system: about 1 in 581 payments in the data is fraud, so the threshold is set by cost." width="100%"></picture></a>
 
-### [enterprise-multimodal-rag](https://github.com/Unknown122-coder/enterprise-multimodal-rag) — citations verified before they are shown
+**[credit-card-fraud-detection-system](https://github.com/Unknown122-coder/credit-card-fraud-detection-system)** puts a price on both kinds of mistake, then picks the threshold that loses the least money. A false alarm costs \$10. A missed fraud costs the payment plus \$25.
 
-Document question answering where every claim names a document, page, chunk and quote that **provably appears in that chunk**. A claim whose citation cannot be verified against the source text is dropped rather than displayed.
+**Also:** [adaptive-dynamic-island](https://github.com/Unknown122-coder/adaptive-dynamic-island), a Windows overlay that any script can push live progress into.
 
-Retrieval is hybrid dense + BM25, fused server-side and reranked by a cross-encoder, then *gated*: when the best evidence is too weak the service answers `not_found` without calling a language model at all. Ingestion runs offline — layout, reading order, table structure and OCR recovered by Docling into page-bounded chunks with bounding boxes.
+## Tools I use
 
-→ Runs entirely on free tiers: Qdrant Cloud, Groq, Gemini, Colab, Hugging Face
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/python-dark.svg"><img src="assets/chips/python-light.svg" alt="Python"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/sql-dark.svg"><img src="assets/chips/sql-light.svg" alt="SQL"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/typescript-dark.svg"><img src="assets/chips/typescript-light.svg" alt="TypeScript"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/scikit-learn-dark.svg"><img src="assets/chips/scikit-learn-light.svg" alt="scikit-learn"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/xgboost-dark.svg"><img src="assets/chips/xgboost-light.svg" alt="XGBoost"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/shap-dark.svg"><img src="assets/chips/shap-light.svg" alt="SHAP"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/mlflow-dark.svg"><img src="assets/chips/mlflow-light.svg" alt="MLflow"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/langchain-dark.svg"><img src="assets/chips/langchain-light.svg" alt="LangChain"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/hugging-face-dark.svg"><img src="assets/chips/hugging-face-light.svg" alt="Hugging Face"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/qdrant-dark.svg"><img src="assets/chips/qdrant-light.svg" alt="Qdrant"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/fastapi-dark.svg"><img src="assets/chips/fastapi-light.svg" alt="FastAPI"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/pydantic-dark.svg"><img src="assets/chips/pydantic-light.svg" alt="Pydantic"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/postgresql-dark.svg"><img src="assets/chips/postgresql-light.svg" alt="PostgreSQL"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/duckdb-dark.svg"><img src="assets/chips/duckdb-light.svg" alt="DuckDB"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/docker-dark.svg"><img src="assets/chips/docker-light.svg" alt="Docker"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/github-actions-dark.svg"><img src="assets/chips/github-actions-light.svg" alt="GitHub Actions"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/astro-dark.svg"><img src="assets/chips/astro-light.svg" alt="Astro"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/react-dark.svg"><img src="assets/chips/react-light.svg" alt="React"></picture>
+</p>
 
-### [credit-card-fraud-detection-system](https://github.com/Unknown122-coder/credit-card-fraud-detection-system) — the threshold is a business decision
+## Activity
 
-Fraud is 0.172% of transactions, so a model that predicts "legitimate" every time scores 99.83% accuracy and catches nothing. Accuracy is the wrong objective, and so is any threshold picked off an ROC curve.
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Unknown122-coder/Unknown122-coder/output/activity-dark.svg"><img src="https://raw.githubusercontent.com/Unknown122-coder/Unknown122-coder/output/activity-light.svg" alt="My GitHub contributions over the last year and the languages in my public repositories, redrawn daily." width="100%"></picture>
 
-This one prices the errors instead: a false positive costs \$10 in review and friction, a false negative costs the transaction amount plus \$25. The operating threshold is chosen by minimising expected economic loss on a temporal validation split — a number in dollars, not a default of 0.5. Gradient-boosted ensembles with isotonic probability calibration, TreeSHAP for local and global explanations, served behind FastAPI.
-
----
-
-## Toolkit
-
-| | |
-| :--- | :--- |
-| **Machine learning** | scikit-learn · XGBoost · LightGBM · CatBoost · Optuna · MLflow · SHAP · imbalanced-learn |
-| **LLM & retrieval** | Hybrid dense + BM25 · cross-encoder reranking · structured JSON output · Qdrant · pgvector · Groq · Gemini · LangChain |
-| **Backend & data** | Python · SQL · FastAPI · SQLAlchemy · PostgreSQL · Pydantic · pandas · NumPy |
-| **Platform** | Docker · GitHub Actions · Fly.io · Cloud Run · Vercel · Sigstore / in-toto · Playwright |
-| **Frontend** | TypeScript · Astro · React |
-
----
-
-## Elsewhere
-
-**ML Intern** at Plasmid, Jaipur — May to July 2025.
-
-Currently shipping vexpath. Next: a pharmacovigilance signal-detection explorer on FDA FAERS data, then a carbon-aware job scheduler that moves compute to the hours when the grid is cleanest.
-
-<sub>Write-ups of each project live at <a href="https://akmal-khan.vercel.app">akmal-khan.vercel.app</a>.</sub>
+<sub>Every image here is drawn by <a href="studio">a few Python scripts</a> in this repo. In the project panels, each dot in a count is one real finding, quarter or payment. The document sketch is an illustration.</sub>

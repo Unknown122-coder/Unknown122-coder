@@ -1,0 +1,373 @@
+[
+ {
+  "product": "ADZYNMA",
+  "event": "Neutralizing antibodies with fatal outcome",
+  "quarter": "2025q3",
+  "lead": 0,
+  "status": "no_reports"
+ },
+ {
+  "product": "Benlysta",
+  "event": "Severe cutaneous adverse reactions",
+  "quarter": "2025q3",
+  "lead": 0,
+  "status": "not_flagged"
+ },
+ {
+  "product": "Braftovi; Tafinlar; Zelboraf",
+  "event": "Sarcoidosis",
+  "quarter": "2025q3",
+  "lead": 44,
+  "status": "before"
+ },
+ {
+  "product": "Cabometyx; Cometriq; Lenvima",
+  "event": "Thrombotic microangiopathy",
+  "quarter": "2025q3",
+  "lead": 13,
+  "status": "before"
+ },
+ {
+  "product": "Cotellic; Mekinist; Mektovi",
+  "event": "Sarcoidosis",
+  "quarter": "2025q3",
+  "lead": 28,
+  "status": "before"
+ },
+ {
+  "product": "ELEVIDYS",
+  "event": "Mesenteric vein thrombosis following product-related acute liver injury",
+  "quarter": "2025q3",
+  "lead": 0,
+  "status": "not_flagged"
+ },
+ {
+  "product": "Ogsiveo",
+  "event": "Visual impairment",
+  "quarter": "2025q3",
+  "lead": 6,
+  "status": "before"
+ },
+ {
+  "product": "Orgovyx",
+  "event": "Hypertension",
+  "quarter": "2025q3",
+  "lead": 0,
+  "status": "not_flagged"
+ },
+ {
+  "product": "Rezzayo",
+  "event": "Hypersensitivity",
+  "quarter": "2025q3",
+  "lead": 0,
+  "status": "not_flagged"
+ },
+ {
+  "product": "Columvi; Epkinly; Imdelltra; Kimmtrak; Talvey",
+  "event": "Hypogammaglobulinemia",
+  "quarter": "2025q4",
+  "lead": 7,
+  "status": "before"
+ },
+ {
+  "product": "Briumvi; Kesimpta; Mavenclad",
+  "event": "Colitis",
+  "quarter": "2025q4",
+  "lead": 14,
+  "status": "before"
+ },
+ {
+  "product": "Calquence",
+  "event": "Aplastic anemia",
+  "quarter": "2025q4",
+  "lead": 17,
+  "status": "before"
+ },
+ {
+  "product": "Datroway",
+  "event": "Infusion related reaction, including anaphylaxis",
+  "quarter": "2025q4",
+  "lead": 1,
+  "status": "before"
+ },
+ {
+  "product": "Gavreto",
+  "event": "Hepatitis B reactivation",
+  "quarter": "2025q4",
+  "lead": 5,
+  "status": "before"
+ },
+ {
+  "product": "Gavreto",
+  "event": "Rhabdomyolysis",
+  "quarter": "2025q4",
+  "lead": 0,
+  "status": "not_flagged"
+ },
+ {
+  "product": "Gavreto",
+  "event": "Tuberculosis",
+  "quarter": "2025q4",
+  "lead": 9,
+  "status": "before"
+ },
+ {
+  "product": "Acthar Gel; Cortrophin Gel",
+  "event": "Drug hypersensitivity",
+  "quarter": "2026q1",
+  "lead": 28,
+  "status": "before"
+ },
+ {
+  "product": "Beyfortus",
+  "event": "Immune thrombocytopenia",
+  "quarter": "2026q1",
+  "lead": 8,
+  "status": "before"
+ },
+ {
+  "product": "Beyfortus",
+  "event": "Seizure",
+  "quarter": "2026q1",
+  "lead": 0,
+  "status": "not_flagged"
+ },
+ {
+  "product": "Braftovi; Ojemda",
+  "event": "Severe cutaneous adverse reaction",
+  "quarter": "2026q1",
+  "lead": 14,
+  "status": "before"
+ },
+ {
+  "product": "Briumvi; Kesimpta; Ocrevus",
+  "event": "Pneumocystis jirovecii infection",
+  "quarter": "2026q1",
+  "lead": 30,
+  "status": "before"
+ },
+ {
+  "product": "Depakote; Stavzor; valproate products",
+  "event": "Pleural effusion",
+  "quarter": "2026q1",
+  "lead": 57,
+  "status": "before"
+ },
+ {
+  "product": "Elahere",
+  "event": "Extravasation",
+  "quarter": "2026q1",
+  "lead": 6,
+  "status": "before"
+ },
+ {
+  "product": "Elrexfio; Tecvayli",
+  "event": "Uveitis",
+  "quarter": "2026q1",
+  "lead": 6,
+  "status": "before"
+ },
+ {
+  "product": "Elucirem",
+  "event": "Anaphylactic reaction",
+  "quarter": "2026q1",
+  "lead": 1,
+  "status": "before"
+ },
+ {
+  "product": "Gadolinium-based contrast agents",
+  "event": "Angioedema",
+  "quarter": "2026q1",
+  "lead": 37,
+  "status": "before"
+ },
+ {
+  "product": "Gomekli; Koselugo; Mektovi",
+  "event": "Severe cutaneous adverse reaction",
+  "quarter": "2026q1",
+  "lead": 18,
+  "status": "before"
+ },
+ {
+  "product": "GnRH agonists",
+  "event": "Injection site reaction",
+  "quarter": "2026q1",
+  "lead": 0,
+  "status": "not_flagged"
+ },
+ {
+  "product": "Injectafer",
+  "event": "Hypophosphatemia",
+  "quarter": "2026q1",
+  "lead": 48,
+  "status": "before"
+ },
+ {
+  "product": "Qelbree",
+  "event": "Seizure",
+  "quarter": "2026q1",
+  "lead": 14,
+  "status": "before"
+ },
+ {
+  "product": "Rinvoq",
+  "event": "Semen discoloration",
+  "quarter": "2026q1",
+  "lead": 9,
+  "status": "before"
+ },
+ {
+  "product": "Teflaro",
+  "event": "Severe cutaneous adverse reactions",
+  "quarter": "2026q1",
+  "lead": 44,
+  "status": "before"
+ },
+ {
+  "product": "Tepezza",
+  "event": "Hypertension",
+  "quarter": "2026q1",
+  "lead": 12,
+  "status": "before"
+ },
+ {
+  "product": "Tepezza",
+  "event": "Encephalopathy",
+  "quarter": "2026q1",
+  "lead": 0,
+  "status": "same"
+ },
+ {
+  "product": "Tepezza",
+  "event": "Hypersensitivity",
+  "quarter": "2026q1",
+  "lead": 0,
+  "status": "not_flagged"
+ },
+ {
+  "product": "ABECMA",
+  "event": "Immune effector cell-associated enterocolitis",
+  "quarter": "2026q2",
+  "lead": 0,
+  "status": "same"
+ },
+ {
+  "product": "Briumvi; Kesimpta; Ocrevus",
+  "event": "Pneumonitis",
+  "quarter": "2026q2",
+  "lead": 0,
+  "status": "not_flagged"
+ },
+ {
+  "product": "Briumvi; Kesimpta; Ocrevus",
+  "event": "Serum sickness",
+  "quarter": "2026q2",
+  "lead": 11,
+  "status": "before"
+ },
+ {
+  "product": "Attruby",
+  "event": "Renal impairment",
+  "quarter": "2026q2",
+  "lead": 12,
+  "status": "before"
+ },
+ {
+  "product": "Braftovi; Ojemda; Tafinlar; Zelboraf",
+  "event": "Myocarditis",
+  "quarter": "2026q2",
+  "lead": 31,
+  "status": "before"
+ },
+ {
+  "product": "BREYANZI",
+  "event": "Immune effector cell-associated enterocolitis",
+  "quarter": "2026q2",
+  "lead": 0,
+  "status": "not_flagged"
+ },
+ {
+  "product": "CGRP inhibitors",
+  "event": "Arthralgia",
+  "quarter": "2026q2",
+  "lead": 26,
+  "status": "before"
+ },
+ {
+  "product": "Ibrance; Kisqali; Verzenio",
+  "event": "Colitis",
+  "quarter": "2026q2",
+  "lead": 25,
+  "status": "before"
+ },
+ {
+  "product": "CFTR-targeted drugs",
+  "event": "Abnormal behavior",
+  "quarter": "2026q2",
+  "lead": 21,
+  "status": "before"
+ },
+ {
+  "product": "LENMELDY",
+  "event": "Cerebral hemorrhage following severe immune thrombocytopenia",
+  "quarter": "2026q2",
+  "lead": 0,
+  "status": "not_flagged"
+ },
+ {
+  "product": "Zyvox; linezolid injection",
+  "event": "Pancreatitis",
+  "quarter": "2026q2",
+  "lead": 51,
+  "status": "before"
+ },
+ {
+  "product": "Lynkuet",
+  "event": "Seizures",
+  "quarter": "2026q2",
+  "lead": 0,
+  "status": "same"
+ },
+ {
+  "product": "Cotellic; Mekinist; Mektovi",
+  "event": "Myocarditis",
+  "quarter": "2026q2",
+  "lead": 31,
+  "status": "before"
+ },
+ {
+  "product": "Nardil",
+  "event": "Drug-induced liver injury",
+  "quarter": "2026q2",
+  "lead": 0,
+  "status": "not_flagged"
+ },
+ {
+  "product": "Belsomra; Dayvigo; Quviviq",
+  "event": "Anaphylactic reaction",
+  "quarter": "2026q2",
+  "lead": 0,
+  "status": "not_flagged"
+ },
+ {
+  "product": "Rezdiffra",
+  "event": "Hypothyroidism",
+  "quarter": "2026q2",
+  "lead": 0,
+  "status": "not_flagged"
+ },
+ {
+  "product": "Vykat XR",
+  "event": "Fluid retention",
+  "quarter": "2026q2",
+  "lead": 55,
+  "status": "before"
+ },
+ {
+  "product": "Winrevair",
+  "event": "Anaphylactic reaction",
+  "quarter": "2026q2",
+  "lead": 0,
+  "status": "not_flagged"
+ }
+]
