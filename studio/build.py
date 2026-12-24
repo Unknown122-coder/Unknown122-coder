@@ -9,6 +9,12 @@ from PIL import Image, ImageDraw, ImageFont
 from kit import ROOT, W, alive, anim, dots, moving, panel, rings, text, width, write
 
 OUT = ROOT.parent / "assets"
+ALT = {
+    "vexpath": "vexpath finds the vulnerabilities your code can reach. 68 of 146 findings were cleared as unreachable, across five real repositories.",
+    "pvsignal": "pvsignal finds drug safety signals in 20 million FDA reports. Looking back, 34 of 53 risks on the FDA's lists were already signals here.",
+    "rag": "enterprise-multimodal-rag answers questions from documents with checked quotes. not_found is a real answer when the evidence is missing.",
+    "fraud": "credit-card-fraud-detection-system picks the threshold that loses the least money. About 1 in 581 payments in the data is fraud.",
+}
 
 
 def hero(t):
@@ -62,10 +68,18 @@ def hero(t):
     return panel(t, h, "Akmal Khan. ML, AI and data engineer. I build systems that find the signal and show the evidence. Jaipur, India. Open to roles.", "".join(out))
 
 
-def figure(t, title, big, lines, label, field, h=270):
-    body = [text(title, 40, 58, 22, t["muted"], 600), text(big, 37, 146, 76, t["ink"], 700, -2.5)]
-    body += [text(s, 40, 188 + i * 26, 19, t["ink"], 500) for i, s in enumerate(lines)]
-    return panel(t, h, label, "".join(body) + field)
+def arrow(x, y, size, ink, weight=1.8):
+    """A diagonal arrow with its tail at x, y."""
+    return (f'<path d="M{x:.1f} {y:.1f}l{size} {-size}m{-size * .82:.1f} 0h{size * .82:.1f}v{size * .82:.1f}" fill="none" stroke="{ink}" '
+            f'stroke-width="{weight}" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
+def figure(t, name, what, big, meaning, label, field, h=250):
+    """A project card: its name, what it does in one line, one number and its picture."""
+    body = [text(name, 40, 62, 28, t["ink"], 700, -0.5), text(what, 40, 92, 18, t["muted"], 500),
+            arrow(40 + width(name, 28, 700, -0.5) + 14, 60, 13, t["muted"], 2.4),
+            text(big, 38, 178, 64, t["ink"], 700, -2), text(meaning, 40, 210, 18, t["muted"], 500)]
+    return panel(t, h, label, "".join(body) + f'<g transform="translate(0 {(h - 270) / 2 + field[1]})">{field[0]}</g>')
 
 
 def vexpath(t):
@@ -76,9 +90,8 @@ def vexpath(t):
     f = alive(keep, 5.6, t["lit"], 9) + rings(drop, 5, t["dot"])
     for g in range(6):
         f += dots(drop[g::6], 6, t["lit"], f' opacity="0"' + anim("off", 0.8, 0.8 + g * 0.25))
-    f += text("One dot per finding. Hollow means no path reaches it.", 480, 238, 15, t["muted"])
-    return figure(t, "vexpath", "68 of 146", ["vulnerability findings cleared,", "because the code can't be reached"],
-                  "vexpath: 68 of 146 vulnerability findings cleared as unreachable, across five real repositories.", f)
+    return figure(t, "vexpath", "Finds the vulnerabilities your code can reach", "68 of 146", "findings cleared as unreachable",
+                  ALT["vexpath"], (f, 4))
 
 
 def pvsignal(t):
@@ -97,11 +110,9 @@ def pvsignal(t):
                     s=(0.62, 0.74, 0.68)[c % 3], origin=f"0 {base - 5}px")
     f += dots([(480 + c * px, base) for c, v in enumerate(leads) if v], 2.6, t["ink"])
     f += rings([(480 + c * px, base) for c, v in enumerate(leads) if not v], 2.2, t["muted"])
-    f += text("One column per FDA item. Full height is how many", 480, 232, 15, t["muted"])
-    f += text("quarters it was already a signal.", 480, 251, 15, t["muted"])
-    f += text(f"{leads[0]} quarters", 502, 44, 15, t["ink"], 600)
-    return figure(t, "pvsignal", "34 of 53", ["drug risks the FDA flagged had", "already shown up as signals here"],
-                  "pvsignal: 34 of 53 clinical items on the FDA's potential-signal lists had already shown up as signals here.", f)
+    f += text(f"a signal for {leads[0]} quarters", 502, 44, 15, t["muted"], 600)
+    return figure(t, "pvsignal", "Drug safety signals in 20M FDA reports", "34 of 53", "FDA risks were already signals, looking back",
+                  ALT["pvsignal"], (f, 10))
 
 
 def rag(t):
@@ -136,12 +147,12 @@ def rag(t):
                 x += 6
         return dots([p for p in pts if p[0] < 838], 1.9, color)
 
-    f += claim(69, t["ink"], 3) + text("quote found, shown", 711, 122, 15, t["ink"], 600)
+    f += claim(69, t["ink"], 3) + text("quote found", 711, 122, 15, t["ink"], 600)
     f += f'<g opacity=".75">{claim(164, t["dot"], 5)}</g>'
     f += f'<path d="M710 177H840" stroke="{t["muted"]}" stroke-width="2"{anim("on", 0.6, 1.6)}/>'
-    f += text("no quote, dropped", 711, 217, 15, t["muted"], 600)
-    return figure(t, "enterprise-multimodal-rag", "not_found", ["is a real answer here: no claim is", "shown without a quote to back it"],
-                  "enterprise-multimodal-rag: claims without a verified quote are dropped, and not_found is a real answer.", f)
+    f += text("no quote", 711, 217, 15, t["muted"], 600)
+    return figure(t, "enterprise-multimodal-rag", "Answers from documents, with checked quotes", "not_found", "is a real answer when the evidence is missing",
+                  ALT["rag"], (f, 2))
 
 
 def fraud(t):
@@ -156,10 +167,8 @@ def fraud(t):
               f'style="transform-origin:{at};animation:ping 3s {k}s ease-out infinite"/>')
     dot = dots([pts[hit]], 11, t["lit"], ' opacity=".25"') + dots([pts[hit]], 6, t["lit"])
     f += moving("drift", 4, 0, moving("beat", 1, 0, dot, origin=at), x="4px", y="-3px")
-    f += text("581 transactions. Always guessing “fine” is 99.8%", 480, 227, 15, t["muted"])
-    f += text("accurate and catches nothing.", 480, 246, 15, t["muted"])
-    return figure(t, "credit-card-fraud-detection", "1 in 581", ["payments in the data is fraud, so the", "threshold is set by cost, not accuracy"],
-                  "credit-card-fraud-detection-system: about 1 in 581 card payments is fraud, so the threshold is set by cost.", f)
+    return figure(t, "credit-card-fraud-detection", "Picks the threshold that loses the least money", "1 in 581", "payments in the data is fraud",
+                  ALT["fraud"], (f, 16))
 
 
 LINKS = [("Portfolio", None), ("LinkedIn", "linkedin"), ("Email", "gmail")]
@@ -193,8 +202,7 @@ def link(label, icon, primary):
             x += 24
         body += text(label, x, 23, 14.5, ink, 600)
         x += width(label, 14.5, 600)
-        body += (f'<path d="M{x + 9:.1f} 22.5l8.5-8.5m-7 0h7v7" fill="none" stroke="{ink}" stroke-width="1.8" '
-                 f'stroke-linecap="round" stroke-linejoin="round"/>')
+        body += arrow(x + 9, 22.5, 8.5, ink)
         w = round(x + 33)
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 36" width="{w}" height="36" role="img" aria-label="{label}">'
                 f'<title>{label}</title><rect x=".5" y=".5" width="{w - 1}" height="35" rx="17.5" fill="{bg}" stroke="{bg if primary else t["edge"]}"/>{body}</svg>')
@@ -207,7 +215,7 @@ TOOLS_ALT = "Tools I use. " + " ".join(f"{g}: {', '.join(n for n, _ in items)}."
 def tools(t):
     """One row per category, wrapping when the chips run out of room."""
     left, right, high, gap, size = 218, W - 36, 42, 9, 17
-    y, out, n = 34, [], 0
+    y, out, n = 92, [text("Tools I Use", 40, 62, 28, t["ink"], 700, -0.5)], 0
     for g, (group, items) in enumerate(TOOLS.items()):
         if g:
             out.append(f'<path d="M40 {y}H{W - 40}" stroke="{t["edge"]}"/>')
