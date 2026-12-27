@@ -8,8 +8,8 @@ HREF = {
     "Portfolio": "https://akmal-khan.vercel.app",
     "LinkedIn": "https://www.linkedin.com/in/akmal-khan-ba3945307",
     "Email": "mailto:148akmalkhan@gmail.com",
-    # GitHub's file viewer shows the PDF on the page; a raw link would download it.
-    "Resume": f"{GH}/Unknown122-coder/blob/main/Akmal_Khan_Resume.pdf",
+    # A page, not the PDF itself: download managers and phones intercept PDF links.
+    "Resume": "https://akmal-khan.vercel.app/resume",
 }
 
 
