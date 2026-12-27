@@ -8,8 +8,8 @@ HREF = {
     "Portfolio": "https://akmal-khan.vercel.app",
     "LinkedIn": "https://www.linkedin.com/in/akmal-khan-ba3945307",
     "Email": "mailto:148akmalkhan@gmail.com",
-    # Served inline, so it opens in the browser's own PDF viewer.
-    "Resume": "https://akmal-khan.vercel.app/Akmal_Khan_Resume.pdf",
+    # GitHub Pages serves this repo's `resume` branch, so it opens in the browser's PDF viewer.
+    "Resume": "https://unknown122-coder.github.io/Unknown122-coder/Akmal_Khan_Resume.pdf",
 }
 
 
