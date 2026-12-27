@@ -208,7 +208,7 @@ def fraud(t):
 
 LINKS = [("Portfolio", None), ("LinkedIn", "linkedin"), ("Email", "gmail"), ("Resume", None)]
 TOOLS = {
-    "Languages": [("Python", "python"), ("SQL", None)],
+    "Languages": [("Python", "python"), ("TypeScript", "typescript"), ("JavaScript", "javascript"), ("SQL", None)],
     "Frameworks": [("FastAPI", "fastapi"), ("Pydantic", "pydantic"), ("React", "react"), ("Next.js", "nextdotjs"), ("Astro", "astro"),
                    ("Svelte", "svelte"), ("Streamlit", "streamlit")],
     "Databases": [("PostgreSQL", "postgresql"), ("DuckDB", "duckdb"), ("ClickHouse", "clickhouse"), ("Qdrant", None), ("dbt", "dbt")],
