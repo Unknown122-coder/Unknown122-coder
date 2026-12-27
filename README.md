@@ -6,7 +6,10 @@
 <a href="https://akmal-khan.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/portfolio-dark.svg"><img src="assets/chips/portfolio-light.svg" alt="Portfolio"></picture></a>
 <a href="https://www.linkedin.com/in/akmal-khan-ba3945307"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/linkedin-dark.svg"><img src="assets/chips/linkedin-light.svg" alt="LinkedIn"></picture></a>
 <a href="mailto:148akmalkhan@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/email-dark.svg"><img src="assets/chips/email-light.svg" alt="Email"></picture></a>
+<a href="https://github.com/Unknown122-coder/Unknown122-coder/blob/main/Akmal_Khan_Resume.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chips/resume-dark.svg"><img src="assets/chips/resume-light.svg" alt="Resume"></picture></a>
 </p>
+
+<a href="https://github.com/Unknown122-coder/billblame"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/billblame-dark.svg"><img src="assets/billblame-light.svg" alt="billblame traces a cloud cost spike to the commit that caused it. It found 91 of 120 simulated cost anomalies, at about one false alert a week." width="100%"></picture></a>
 
 <a href="https://github.com/Unknown122-coder/vexpath"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/vexpath-dark.svg"><img src="assets/vexpath-light.svg" alt="vexpath finds the vulnerabilities your code can reach. 68 of 146 findings were cleared as unreachable, across five real repositories." width="100%"></picture></a>
 

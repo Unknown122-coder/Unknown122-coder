@@ -10,6 +10,7 @@ from kit import ROOT, W, alive, anim, dots, moving, panel, rings, text, width, w
 
 OUT = ROOT.parent / "assets"
 ALT = {
+    "billblame": "billblame traces a cloud cost spike to the commit that caused it. It found 91 of 120 simulated cost anomalies, at about one false alert a week.",
     "vexpath": "vexpath finds the vulnerabilities your code can reach. 68 of 146 findings were cleared as unreachable, across five real repositories.",
     "pvsignal": "pvsignal finds drug safety signals in 20 million FDA reports. Looking back, 34 of 53 risks on the FDA's lists were already signals here.",
     "rag": "enterprise-multimodal-rag answers questions from documents with checked quotes. not_found is a real answer when the evidence is missing.",
@@ -68,6 +69,13 @@ def hero(t):
     return panel(t, h, "Akmal Khan. ML, AI and data engineer. I build systems that find the signal and show the evidence. Jaipur, India. Open to roles.", "".join(out))
 
 
+def down(x, y, size, ink, weight=1.8):
+    """A downward arrow with its tip at y."""
+    k = size * 0.42
+    return (f'<path d="M{x + k:.1f} {y - size - 1:.1f}v{size + 1}m{-k:.1f} {-k:.1f}l{k:.1f} {k:.1f}l{k:.1f} {-k:.1f}" fill="none" stroke="{ink}" '
+            f'stroke-width="{weight}" stroke-linecap="round" stroke-linejoin="round"/>')
+
+
 def arrow(x, y, size, ink, weight=1.8):
     """A diagonal arrow with its tail at x, y."""
     return (f'<path d="M{x:.1f} {y:.1f}l{size} {-size}m{-size * .82:.1f} 0h{size * .82:.1f}v{size * .82:.1f}" fill="none" stroke="{ink}" '
@@ -80,6 +88,33 @@ def figure(t, name, what, big, meaning, label, field, h=250):
             arrow(40 + width(name, 28, 700, -0.5) + 14, 60, 13, t["muted"], 2.4),
             text(big, 38, 178, 64, t["ink"], 700, -2), text(meaning, 40, 210, 18, t["muted"], 500)]
     return panel(t, h, label, "".join(body) + f'<g transform="translate(0 {(h - 270) / 2 + field[1]})">{field[0]}</g>')
+
+
+def billblame(t):
+    """Hourly cost of one service, recorded from the project: it jumps at a commit."""
+    d = json.loads((ROOT / "billblame_cost.json").read_text(encoding="utf-8"))
+    cost, step = d["cost_usd"], d["step"]
+    usual = sum(cost[:step]) / step
+    base, px, py = 212, 9.4, 7.2
+    unit = max(cost) / 20
+    level = -int(-usual // unit)  # dots in an ordinary hour, rounded up
+    f, calm, over = "", [], defaultdict(list)
+    for c, v in enumerate(cost):
+        for q in range(max(level, round(v / unit))):
+            (over[c] if q >= level else calm).append((484 + c * px, base - q * py))
+    f += dots(calm, 2.3, t["dot"])
+    top = base - level * py
+    for c, p in over.items():
+        f += moving("sway", 2.2, -c * 0.16, dots(p, 2.6, t["lit"], anim("on", 0.6, 0.3 + (c - step) * 0.05)),
+                    s=(0.8, 0.88, 0.84)[c % 3], origin=f"0 {top + py:.1f}px")
+    # The commit that did it.
+    x, y = 484 + (step - 2) * px, top - 40
+    f += f'<path d="M{x:.1f} {y + 8:.1f}V{base + 4}" stroke="{t["muted"]}" stroke-width="1.5" stroke-dasharray="1 5" stroke-linecap="round"/>'
+    f += (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="22" fill="none" stroke="{t["lit"]}" stroke-width="2" opacity="0" '
+          f'style="transform-origin:{x:.1f}px {y:.1f}px;animation:ping 2.4s ease-out infinite"/>')
+    f += dots([(x, y)], 5, t["lit"]) + text(f"commit {d['commit']}", x - 16, y + 5, 15, t["muted"], 600, anchor="end")
+    return figure(t, "billblame", "Traces a cloud cost spike to its commit", "91 of 120", "simulated cost anomalies found",
+                  ALT["billblame"], (f, 0))
 
 
 def vexpath(t):
@@ -171,7 +206,7 @@ def fraud(t):
                   ALT["fraud"], (f, 16))
 
 
-LINKS = [("Portfolio", None), ("LinkedIn", "linkedin"), ("Email", "gmail")]
+LINKS = [("Portfolio", None), ("LinkedIn", "linkedin"), ("Email", "gmail"), ("Resume", None)]
 TOOLS = {
     "Languages": [("Python", "python"), ("TypeScript", "typescript"), ("JavaScript", "javascript"), ("SQL", None)],
     "Frameworks": [("FastAPI", "fastapi"), ("Pydantic", "pydantic"), ("React", "react"), ("Astro", "astro"),
@@ -202,7 +237,7 @@ def link(label, icon, primary):
             x += 24
         body += text(label, x, 23, 14.5, ink, 600)
         x += width(label, 14.5, 600)
-        body += arrow(x + 9, 22.5, 8.5, ink)
+        body += down(x + 9, 23.5, 10, ink) if label == "Resume" else arrow(x + 9, 22.5, 8.5, ink)
         w = round(x + 33)
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 36" width="{w}" height="36" role="img" aria-label="{label}">'
                 f'<title>{label}</title><rect x=".5" y=".5" width="{w - 1}" height="35" rx="17.5" fill="{bg}" stroke="{bg if primary else t["edge"]}"/>{body}</svg>')
@@ -239,7 +274,7 @@ def tools(t):
 
 
 if __name__ == "__main__":
-    for f in (hero, vexpath, pvsignal, rag, fraud, tools):
+    for f in (hero, billblame, vexpath, pvsignal, rag, fraud, tools):
         write(OUT, f.__name__, f)
     for label, icon in LINKS:
         write(OUT / "chips", slug(label), link(label, icon, label == "Portfolio"))
