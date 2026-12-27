@@ -8,8 +8,8 @@ HREF = {
     "Portfolio": "https://akmal-khan.vercel.app",
     "LinkedIn": "https://www.linkedin.com/in/akmal-khan-ba3945307",
     "Email": "mailto:148akmalkhan@gmail.com",
-    # A page, not the PDF itself: download managers and phones intercept PDF links.
-    "Resume": "https://akmal-khan.vercel.app/resume",
+    # Served inline, so it opens in the browser's own PDF viewer.
+    "Resume": "https://akmal-khan.vercel.app/Akmal_Khan_Resume.pdf",
 }
 
 
