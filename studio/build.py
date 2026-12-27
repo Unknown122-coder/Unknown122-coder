@@ -209,12 +209,12 @@ def fraud(t):
 LINKS = [("Portfolio", None), ("LinkedIn", "linkedin"), ("Email", "gmail"), ("Resume", None)]
 TOOLS = {
     "Languages": [("Python", "python"), ("TypeScript", "typescript"), ("JavaScript", "javascript"), ("SQL", None)],
-    "Frameworks": [("FastAPI", "fastapi"), ("Pydantic", "pydantic"), ("React", "react"), ("Astro", "astro"),
+    "Frameworks": [("FastAPI", "fastapi"), ("Pydantic", "pydantic"), ("React", "react"), ("Next.js", "nextdotjs"), ("Astro", "astro"),
                    ("Svelte", "svelte"), ("Streamlit", "streamlit")],
-    "Databases": [("PostgreSQL", "postgresql"), ("DuckDB", "duckdb"), ("Qdrant", None)],
+    "Databases": [("PostgreSQL", "postgresql"), ("DuckDB", "duckdb"), ("ClickHouse", "clickhouse"), ("Qdrant", None), ("dbt", "dbt")],
     "Cloud & DevOps": [("Docker", "docker"), ("GitHub Actions", "githubactions"), ("Vercel", "vercel"), ("Render", "render")],
     "AI / ML": [("scikit-learn", "scikitlearn"), ("XGBoost", None), ("SHAP", None), ("MLflow", "mlflow"),
-                ("LangChain", "langchain"), ("Hugging Face", "huggingface")],
+                ("LangChain", "langchain"), ("LangGraph", "langgraph"), ("Hugging Face", "huggingface")],
     "Testing": [("pytest", "pytest"), ("Playwright", None), ("Vitest", "vitest"), ("Hypothesis", None)],
 }
 
